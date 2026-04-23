@@ -13,3 +13,21 @@ GestionService.cs: Maneja el registro de datos y transacciones de venta.
 ReporteService.cs: Genera estadísticas de ocupación de los vuelos.
 
 Program.cs: Punto de entrada de la aplicación que gestiona el menú interactivo.
+
+Funcionalidades Principales
+Gestión de Clientes: Registro de pasajeros con documento, nombre y correo electrónico.
+
+Programación de Vuelos: Creación de rutas vinculando aeropuertos de origen y destino, definiendo precios y capacidad.
+
+Sistema de Ventas: Proceso transaccional que crea un tiquete y descuenta automáticamente un asiento de la disponibilidad del vuelo.
+
+Reportes: Cálculo en tiempo real del porcentaje de ocupación basado en la relación entre capacidad total y asientos vendidos.
+
+Funcionalidades Principales
+Gestión de Clientes: Registro de pasajeros con documento, nombre y correo electrónico.
+
+Programación de Vuelos: Creación de rutas vinculando aeropuertos de origen y destino, definiendo precios y capacidad.
+
+Sistema de Ventas: Proceso transaccional que crea un tiquete y descuenta automáticamente un asiento de la disponibilidad del vuelo.
+
+Reportes: Cálculo en tiempo real del porcentaje de ocupación basado en la relación entre capacidad total y asientos vendidos.
