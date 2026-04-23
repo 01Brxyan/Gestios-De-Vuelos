@@ -30,11 +30,30 @@ while (!salir)
             gestion.RegistrarAerolinea(nombre);
             break;
         case "2":
-            Console.Write("Número de vuelo: ");
-            string num = Console.ReadLine() ?? "";
-            // Nota: Aquí faltaría pedir los IDs de origen/destino para completar el registro real
-            Console.WriteLine("Funcionalidad de registro de vuelo lista para conectar.");
-            break;
+    Console.WriteLine("\n--- REGISTRO DE VUELO ---");
+    
+    // 1. Mostrar aeropuertos para que el usuario sepa qué IDs usar
+    gestion.ListarAeropuertos(); 
+
+    Console.Write("\nNúmero de Vuelo (ej: AV101): ");
+    string numV = Console.ReadLine() ?? "";
+
+    Console.Write("ID Aeropuerto Origen: ");
+    if (!int.TryParse(Console.ReadLine(), out int idOrigen)) idOrigen = 0;
+
+    Console.Write("ID Aeropuerto Destino: ");
+    if (!int.TryParse(Console.ReadLine(), out int idDestino)) idDestino = 0;
+
+    Console.Write("Precio del tiquete: ");
+    if (!decimal.TryParse(Console.ReadLine(), out decimal precioV)) precioV = 0;
+
+    // Ejecutar el registro
+    try {
+        gestion.RegistrarVuelo(numV, idOrigen, idDestino, DateTime.Now.AddDays(7), precioV);
+    } catch (Exception ex) {
+        Console.WriteLine($"❌ Error al registrar: {ex.Message}");
+    }
+    break;
         case "3":
             salir = true;
             break;
