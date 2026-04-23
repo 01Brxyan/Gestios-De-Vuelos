@@ -6,10 +6,9 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace SistemaTiquetesAereos.Migrations
 {
-    /// <inheritdoc />
+
     public partial class InicializacionTablas : Migration
     {
-        /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.AlterDatabase()
@@ -224,7 +223,6 @@ namespace SistemaTiquetesAereos.Migrations
                 column: "OrigenId");
         }
 
-        /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
