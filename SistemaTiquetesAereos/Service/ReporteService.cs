@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using System.Linq;
 using System;
 
-namespace SistemaTiquetesAereos.Services // Asegúrate que diga .Services con 's' al final
+namespace SistemaTiquetesAereos.Services
 {
     public class ReporteService
     {
@@ -18,7 +18,7 @@ namespace SistemaTiquetesAereos.Services // Asegúrate que diga .Services con 's
         {
             var reporte = _context.Vuelos
                 .Select(v => new {
-                    v.NumeroVuelo, // Antes decía Codigo, lo cambiamos a NumeroVuelo
+                    v.NumeroVuelo, 
                     Ocupacion = v.CapacidadTotal - v.AsientosDisponibles,
                     Porcentaje = v.CapacidadTotal > 0 
                         ? ((double)(v.CapacidadTotal - v.AsientosDisponibles) / v.CapacidadTotal) * 100 
