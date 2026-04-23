@@ -15,84 +15,88 @@ namespace SistemaTiquetesAereos.Services
             _context = context;
         }
 
-        // 1. REGISTRAR AEROLÍNEA
         public void RegistrarAerolinea(string nombre)
         {
             var aerolinea = new Aerolinea { Nombre = nombre };
             _context.Aerolineas.Add(aerolinea);
             _context.SaveChanges();
-            Console.WriteLine($" Aerolínea '{nombre}' registrada con éxito.");
+            Console.WriteLine("SUCCESS: Aerolinea registrada.");
         }
 
-        // 2. LISTAR AEROPUERTOS (Para saber qué IDs usar)
-        public void ListarAeropuertos()
+        public void RegistrarCliente(string documento, string nombre, string email)
         {
-            var aeropuertos = _context.Aeropuertos.ToList();
-            if (!aeropuertos.Any())
-            {
-                Console.WriteLine(" No hay aeropuertos en la base de datos. Agrégalos por MySQL primero.");
-                return;
-            }
-
-            Console.WriteLine("\n--- Aeropuertos Disponibles ---");
-            foreach (var a in aeropuertos)
-            {
-                Console.WriteLine($"ID: {a.Id} | {a.Nombre} ({a.Ciudad}, {a.Pais})");
-            }
+            var cliente = new Cliente 
+            { 
+                Documento = documento, 
+                Nombre = nombre, 
+                Email = email 
+            };
+            _context.Clientes.Add(cliente);
+            _context.SaveChanges();
+            Console.WriteLine($"SUCCESS: Cliente {nombre} registrado.");
         }
 
-        // 3. REGISTRAR VUELO
-        public void RegistrarVuelo(string numero, int origenId, int destinoId, DateTime salida, decimal precio)
+        public void RegistrarVuelo(string num, int oId, int dId, decimal precio)
         {
-            // Validar que los aeropuertos existan antes de intentar guardar
-            var origenExiste = _context.Aeropuertos.Any(a => a.Id == origenId);
-            var destinoExiste = _context.Aeropuertos.Any(a => a.Id == destinoId);
-
-            if (!origenExiste || !destinoExiste)
-            {
-                Console.WriteLine("Error: Uno de los IDs de aeropuerto no existe.");
-                return;
-            }
-
             var vuelo = new Vuelo 
             { 
-                NumeroVuelo = numero, 
-                OrigenId = origenId, 
-                DestinoId = destinoId, 
-                FechaSalida = salida, 
-                Precio = precio,
-                CapacidadTotal = 150,       // Valor estándar
-                AsientosDisponibles = 150,  // Inicialmente todos libres
-                AerolineaId = 1             // Asumimos que la primera aerolínea tiene ID 1
+                NumeroVuelo = num, 
+                OrigenId = oId, 
+                DestinoId = dId, 
+                Precio = precio, 
+                FechaSalida = DateTime.Now.AddDays(7),
+                AerolineaId = 1,
+                CapacidadTotal = 150,
+                AsientosDisponibles = 150
             };
-
             _context.Vuelos.Add(vuelo);
             _context.SaveChanges();
-            Console.WriteLine($"Vuelo {numero} registrado con éxito.");
+            Console.WriteLine("SUCCESS: Vuelo programado.");
         }
 
-        // 4. LISTAR VUELOS (Con detalles de aeropuertos)
-        public void ListarVuelos()
+        public void VenderTiquete(int vueloId, int clienteId)
         {
-            // .Include carga los datos de las tablas relacionadas (JOIN)
-            var vuelos = _context.Vuelos
-                .Include(v => v.Origen)
-                .Include(v => v.Destino)
-                .ToList();
-
-            if (!vuelos.Any())
-            {
-                Console.WriteLine("No hay vuelos registrados actualmente.");
+            var vuelo = _context.Vuelos.Find(vueloId);
+            
+            if (vuelo == null || vuelo.AsientosDisponibles <= 0) {
+                Console.WriteLine("ERROR: Vuelo no disponible.");
                 return;
             }
 
-            Console.WriteLine("\n--- Lista de Vuelos Programados ---");
+            var tiquete = new Tiquete 
+            { 
+                VueloId = vueloId, 
+                ClienteId = clienteId, 
+                FechaCompra = DateTime.Now 
+            };
+
+            vuelo.AsientosDisponibles--;
+            _context.Tiquetes.Add(tiquete);
+            _context.SaveChanges();
+            Console.WriteLine("SUCCESS: Tiquete vendido.");
+        }
+
+        public void ListarVuelos()
+        {
+            var vuelos = _context.Vuelos.Include(v => v.Origen).Include(v => v.Destino).ToList();
             foreach (var v in vuelos)
             {
-                Console.WriteLine($"Vuelo: {v.NumeroVuelo} | Origen: {v.Origen.Nombre} -> Destino: {v.Destino.Nombre}");
-                Console.WriteLine($"   Fecha: {v.FechaSalida} | Precio: ${v.Precio} | Asientos: {v.AsientosDisponibles}/{v.CapacidadTotal}");
-                Console.WriteLine("---------------------------------------------------------");
+                Console.WriteLine($"ID: {v.Id} | {v.NumeroVuelo} | {v.Origen?.Nombre} -> {v.Destino?.Nombre} | Disponibles: {v.AsientosDisponibles}");
             }
+        }
+
+        public void ListarClientes()
+        {
+            var clientes = _context.Clientes.ToList();
+            foreach (var c in clientes) 
+                Console.WriteLine($"ID: {c.Id} | Doc: {c.Documento} | {c.Nombre}");
+        }
+
+        public void ListarAeropuertos()
+        {
+            var lista = _context.Aeropuertos.ToList();
+            foreach (var a in lista) 
+                Console.WriteLine($"ID: {a.Id} | {a.Nombre} ({a.Ciudad})");
         }
     }
 }
