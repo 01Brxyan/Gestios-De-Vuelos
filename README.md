@@ -1,1 +1,2 @@
-# Gestios-De-Vuelos
+Sistema de Gestión de Tiquetes Aéreos
+Este proyecto es una aplicación de consola desarrollada en C# utilizando Entity Framework Core. El sistema permite gestionar aerolíneas, clientes, vuelos y la venta de tiquetes, interactuando directamente con una base de datos MySQL.
