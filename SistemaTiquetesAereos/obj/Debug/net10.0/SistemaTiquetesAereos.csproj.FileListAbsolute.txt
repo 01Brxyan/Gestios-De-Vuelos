@@ -1,3 +1,8 @@
+C:\Users\brxya\OneDrive\Desktop\Proyecto C#2\SistemaTiquetesAereos\obj\Debug\net10.0\SistemaTiquetesAereos.csproj.AssemblyReference.cache
+C:\Users\brxya\OneDrive\Desktop\Proyecto C#2\SistemaTiquetesAereos\obj\Debug\net10.0\SistemaTiquetesAereos.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\brxya\OneDrive\Desktop\Proyecto C#2\SistemaTiquetesAereos\obj\Debug\net10.0\SistemaTiquetesAereos.AssemblyInfoInputs.cache
+C:\Users\brxya\OneDrive\Desktop\Proyecto C#2\SistemaTiquetesAereos\obj\Debug\net10.0\SistemaTiquetesAereos.AssemblyInfo.cs
+C:\Users\brxya\OneDrive\Desktop\Proyecto C#2\SistemaTiquetesAereos\obj\Debug\net10.0\SistemaTiquetesAereos.csproj.CoreCompileInputs.cache
 C:\Users\brxya\OneDrive\Desktop\Proyecto C#2\SistemaTiquetesAereos\bin\Debug\net10.0\SistemaTiquetesAereos.exe
 C:\Users\brxya\OneDrive\Desktop\Proyecto C#2\SistemaTiquetesAereos\bin\Debug\net10.0\SistemaTiquetesAereos.deps.json
 C:\Users\brxya\OneDrive\Desktop\Proyecto C#2\SistemaTiquetesAereos\bin\Debug\net10.0\SistemaTiquetesAereos.runtimeconfig.json
@@ -100,11 +105,6 @@ C:\Users\brxya\OneDrive\Desktop\Proyecto C#2\SistemaTiquetesAereos\bin\Debug\net
 C:\Users\brxya\OneDrive\Desktop\Proyecto C#2\SistemaTiquetesAereos\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
 C:\Users\brxya\OneDrive\Desktop\Proyecto C#2\SistemaTiquetesAereos\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
 C:\Users\brxya\OneDrive\Desktop\Proyecto C#2\SistemaTiquetesAereos\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
-C:\Users\brxya\OneDrive\Desktop\Proyecto C#2\SistemaTiquetesAereos\obj\Debug\net10.0\SistemaTiquetesAereos.csproj.AssemblyReference.cache
-C:\Users\brxya\OneDrive\Desktop\Proyecto C#2\SistemaTiquetesAereos\obj\Debug\net10.0\SistemaTiquetesAereos.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\brxya\OneDrive\Desktop\Proyecto C#2\SistemaTiquetesAereos\obj\Debug\net10.0\SistemaTiquetesAereos.AssemblyInfoInputs.cache
-C:\Users\brxya\OneDrive\Desktop\Proyecto C#2\SistemaTiquetesAereos\obj\Debug\net10.0\SistemaTiquetesAereos.AssemblyInfo.cs
-C:\Users\brxya\OneDrive\Desktop\Proyecto C#2\SistemaTiquetesAereos\obj\Debug\net10.0\SistemaTiquetesAereos.csproj.CoreCompileInputs.cache
 C:\Users\brxya\OneDrive\Desktop\Proyecto C#2\SistemaTiquetesAereos\obj\Debug\net10.0\SistemaT.583B2FC6.Up2Date
 C:\Users\brxya\OneDrive\Desktop\Proyecto C#2\SistemaTiquetesAereos\obj\Debug\net10.0\SistemaTiquetesAereos.dll
 C:\Users\brxya\OneDrive\Desktop\Proyecto C#2\SistemaTiquetesAereos\obj\Debug\net10.0\refint\SistemaTiquetesAereos.dll
