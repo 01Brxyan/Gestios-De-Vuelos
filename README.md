@@ -31,3 +31,21 @@ Programación de Vuelos: Creación de rutas vinculando aeropuertos de origen y d
 Sistema de Ventas: Proceso transaccional que crea un tiquete y descuenta automáticamente un asiento de la disponibilidad del vuelo.
 
 Reportes: Cálculo en tiempo real del porcentaje de ocupación basado en la relación entre capacidad total y asientos vendidos.
+
+Prompts para profundizar con la IA
+Si deseas ampliar el conocimiento sobre las tecnologías usadas en este proyecto, puedes utilizar los siguientes prompts en tu chat con la IA:
+
+Sobre Entity Framework Core
+"Explica cómo funciona el seguimiento de entidades (Change Tracking) en Entity Framework Core y cómo afecta el rendimiento al usar el método SaveChanges() en un sistema de ventas."
+
+Sobre Arquitectura
+"¿Cómo podría implementar el patrón Repository en este proyecto de tiquetes para separar aún más la lógica de acceso a datos del servicio GestionService?"
+
+Sobre SQL y Relaciones
+"Explica la diferencia entre .Include() y .ThenInclude() en LINQ y en qué casos debería usarlos para consultar vuelos con sus aerolíneas y tiquetes relacionados."
+
+Sobre Lógica de Negocio
+"¿Cómo puedo modificar el método VenderTiquete para asegurar que sea una transacción atómica, evitando que dos usuarios compren el último asiento al mismo tiempo (Race Condition)?"
+
+Sobre Extensiones
+"Sugiere una estructura de base de datos para manejar escalas en los vuelos. ¿Cómo cambiarían las relaciones entre las tablas Vuelos y Aeropuertos?"
