@@ -22,7 +22,28 @@ namespace SistemaTiquetesAereos.Data
             }
         }
 
-       
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            // Configuración para evitar errores de referencia circular en Vuelos
+            modelBuilder.Entity<Vuelo>()
+                .HasOne(v => v.Origen)
+                .WithMany()
+                .HasForeignKey(v => v.OrigenId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Vuelo>()
+                .HasOne(v => v.Destino)
+                .WithMany()
+                .HasForeignKey(v => v.DestinoId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Relación 1:1 entre Tiquete y Reserva
+            modelBuilder.Entity<Tiquete>()
+                .HasOne(t => t.Reserva)
+                .WithOne(r => r.Tiquete)
+                .HasForeignKey<Tiquete>(t => t.ReservaId);
         }
     }
 }
