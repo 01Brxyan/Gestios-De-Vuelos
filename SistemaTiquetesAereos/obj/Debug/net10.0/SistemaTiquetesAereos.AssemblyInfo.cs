@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SistemaTiquetesAereos")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+90dabdbf3c69d6ffc6c68507db22269a7e8db615")]
 [assembly: System.Reflection.AssemblyProductAttribute("SistemaTiquetesAereos")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SistemaTiquetesAereos")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
