@@ -92,6 +92,34 @@ namespace SistemaTiquetesAereos.Migrations
                     b.ToTable("Clientes");
                 });
 
+            modelBuilder.Entity("SistemaTiquetesAereos.Data.Equipaje", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<double>("Peso")
+                        .HasColumnType("double");
+
+                    b.Property<decimal>("Recargo")
+                        .HasColumnType("decimal(65,30)");
+
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<int>("TiqueteId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TiqueteId");
+
+                    b.ToTable("Equipajes");
+                });
+
             modelBuilder.Entity("SistemaTiquetesAereos.Data.Pago", b =>
                 {
                     b.Property<int>("Id")
@@ -119,6 +147,25 @@ namespace SistemaTiquetesAereos.Migrations
                         .IsUnique();
 
                     b.ToTable("Pago");
+                });
+
+            modelBuilder.Entity("SistemaTiquetesAereos.Data.PoliticaEquipaje", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<double>("PesoMaximo")
+                        .HasColumnType("double");
+
+                    b.Property<decimal>("PrecioPorKiloExcedido")
+                        .HasColumnType("decimal(65,30)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PoliticasEquipaje");
                 });
 
             modelBuilder.Entity("SistemaTiquetesAereos.Data.Reserva", b =>
@@ -224,6 +271,17 @@ namespace SistemaTiquetesAereos.Migrations
                     b.HasIndex("OrigenId");
 
                     b.ToTable("Vuelos");
+                });
+
+            modelBuilder.Entity("SistemaTiquetesAereos.Data.Equipaje", b =>
+                {
+                    b.HasOne("SistemaTiquetesAereos.Data.Tiquete", "Tiquete")
+                        .WithMany()
+                        .HasForeignKey("TiqueteId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Tiquete");
                 });
 
             modelBuilder.Entity("SistemaTiquetesAereos.Data.Pago", b =>

@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\brxya\\OneDrive\\Desktop\\Proyecto C#2\\SistemaTiquetesAereos\\SistemaTiquetesAereos.csproj": {}
+    "/workspaces/Gestios-De-Vuelos/SistemaTiquetesAereos/SistemaTiquetesAereos.csproj": {}
   },
   "projects": {
-    "C:\\Users\\brxya\\OneDrive\\Desktop\\Proyecto C#2\\SistemaTiquetesAereos\\SistemaTiquetesAereos.csproj": {
+    "/workspaces/Gestios-De-Vuelos/SistemaTiquetesAereos/SistemaTiquetesAereos.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\brxya\\OneDrive\\Desktop\\Proyecto C#2\\SistemaTiquetesAereos\\SistemaTiquetesAereos.csproj",
+        "projectUniqueName": "/workspaces/Gestios-De-Vuelos/SistemaTiquetesAereos/SistemaTiquetesAereos.csproj",
         "projectName": "SistemaTiquetesAereos",
-        "projectPath": "C:\\Users\\brxya\\OneDrive\\Desktop\\Proyecto C#2\\SistemaTiquetesAereos\\SistemaTiquetesAereos.csproj",
-        "packagesPath": "C:\\Users\\brxya\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\brxya\\OneDrive\\Desktop\\Proyecto C#2\\SistemaTiquetesAereos\\obj\\",
+        "projectPath": "/workspaces/Gestios-De-Vuelos/SistemaTiquetesAereos/SistemaTiquetesAereos.csproj",
+        "packagesPath": "/home/codespace/.nuget/packages/",
+        "outputPath": "/workspaces/Gestios-De-Vuelos/SistemaTiquetesAereos/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\brxya\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "/home/codespace/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -79,7 +79,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.201/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.200/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
